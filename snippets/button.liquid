@@ -1,0 +1,277 @@
+{% doc %}
+  Button Component
+
+  Renders a button with all states (default, hover, active, focus, loading, disabled).
+  Supports primary and secondary variants.
+
+  @param {string} text - Button text (required)
+  @param {string} [type] - Button type: 'button', 'submit', 'reset' (default: 'button')
+  @param {string} [variant] - Button variant: 'primary', 'secondary' (default: 'primary')
+  @param {string} [url] - Optional URL for link-style button
+  @param {boolean} [loading] - Show loading state with spinner (default: false)
+  @param {boolean} [disabled] - Disable button (default: false)
+  @param {boolean} [auto_loading] - Enable automatic loading state on click (default: false)
+  @param {string} [class] - Additional CSS classes
+  @param {string} [aria_label] - ARIA label for accessibility
+
+  @example
+  {% render 'button', text: 'Add to cart', type: 'submit' %}
+  {% render 'button', text: 'Shop now', url: '/collections/all', variant: 'primary', auto_loading: true %}
+  {% render 'button', text: 'Cancel', variant: 'secondary' %}
+  {% render 'button', text: 'Loading...', loading: true %}
+  {% render 'button', text: 'Disabled', disabled: true %}
+{% enddoc %}
+
+{% liquid
+  assign text = text | default: ''
+  assign type = type | default: 'button'
+  assign variant = variant | default: 'primary'
+  assign loading = loading | default: false
+  assign disabled = disabled | default: false
+  assign auto_loading = auto_loading | default: false
+  assign class = class | default: ''
+  assign aria_label = aria_label | default: ''
+
+  unless text != blank
+    echo '<!-- Error: text parameter required for button snippet -->'
+    break
+  endunless
+
+  assign button_class = 'button button--' | append: variant
+  if loading
+    assign button_class = button_class | append: ' is-loading'
+  endif
+  if class != blank
+    assign button_class = button_class | append: ' ' | append: class
+  endif
+
+  # Validate and escape URL if provided
+  assign safe_url = ''
+  if url != blank
+    assign safe_url = url | escape
+  endif
+%}
+
+{% if safe_url != blank %}
+  <a href="{{ safe_url }}" class="{{ button_class }}" {% if disabled %}aria-disabled="true" tabindex="-1"{% endif %} {% if auto_loading %}data-auto-loading="true"{% endif %} {% if aria_label != blank %}aria-label="{{ aria_label }}"{% endif %}>
+    {% if loading %}
+      <span class="button__spinner" aria-hidden="true"></span>
+    {% endif %}
+    <span class="button__text">{{ text | escape }}</span>
+  </a>
+{% else %}
+  <button type="{{ type }}" class="{{ button_class }}" {% if disabled %}disabled{% endif %} {% if loading %}aria-busy="true"{% endif %} {% if auto_loading %}data-auto-loading="true"{% endif %} {% if aria_label != blank %}aria-label="{{ aria_label }}"{% endif %}>
+    {% if loading %}
+      <span class="button__spinner" aria-hidden="true"></span>
+    {% endif %}
+    <span class="button__text">{{ text | escape }}</span>
+  </button>
+{% endif %}
+
+{% stylesheet %}
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-8);
+    min-height: 40px;
+    padding: var(--space-12) var(--space-16);
+    border-radius: var(--radius-0);
+    border: var(--bw-1) solid transparent;
+    font-size: var(--fs-16);
+    font-weight: var(--fw-600);
+    line-height: var(--lh-130);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    box-sizing: border-box;
+  }
+
+  /* Primary button */
+  .button--primary {
+    background-color: var(--gray-900);
+    color: var(--white);
+    border-color: var(--gray-900);
+  }
+
+  .button--primary:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading) {
+    background-color: var(--gray-800);
+    color: var(--white);
+  }
+
+  .button--primary:active:not(:disabled):not([aria-disabled="true"]):not(.is-loading) {
+    background-color: var(--black);
+    color: var(--white);
+  }
+
+  .button--primary:focus-visible {
+    outline: var(--bw-2) solid var(--focus);
+    outline-offset: var(--bw-2);
+  }
+
+  /* Loading state */
+  .button--primary.is-loading {
+    background-color: var(--gray-700);
+    color: var(--white);
+    cursor: wait;
+    pointer-events: none;
+  }
+
+  /* Disabled state */
+  .button--primary:disabled,
+  .button--primary[aria-disabled="true"] {
+    background-color: var(--gray-200);
+    color: var(--gray-600);
+    border-color: var(--gray-200);
+    cursor: not-allowed;
+    opacity: 1;
+  }
+
+  .button--primary[aria-disabled="true"]:hover {
+    background-color: var(--gray-200);
+    color: var(--gray-600);
+  }
+
+  /* Secondary button */
+  .button--secondary {
+    background-color: var(--white);
+    color: var(--gray-900);
+    border-color: var(--gray-200);
+  }
+
+  .button--secondary:hover:not(:disabled):not([aria-disabled="true"]):not(.is-loading) {
+    background-color: var(--gray-100);
+    border-color: var(--gray-300);
+    color: var(--gray-900);
+  }
+
+  .button--secondary:active:not(:disabled):not([aria-disabled="true"]):not(.is-loading) {
+    background-color: var(--gray-200);
+    border-color: var(--gray-500);
+    color: var(--gray-900);
+  }
+
+  .button--secondary:focus-visible {
+    outline: var(--bw-2) solid var(--focus);
+    outline-offset: var(--bw-2);
+  }
+
+  /* Loading state */
+  .button--secondary.is-loading {
+    background-color: var(--gray-50);
+    border-color: var(--gray-400);
+    color: var(--gray-900);
+    cursor: wait;
+    pointer-events: none;
+  }
+
+  .button--secondary.is-loading .button__spinner {
+    border-color: var(--gray-900);
+    border-top-color: transparent;
+  }
+
+  /* Disabled state */
+  .button--secondary:disabled,
+  .button--secondary[aria-disabled="true"] {
+    background-color: var(--gray-100);
+    border-color: var(--gray-200);
+    color: var(--gray-500);
+    cursor: not-allowed;
+    opacity: 1;
+  }
+
+  .button--secondary[aria-disabled="true"]:hover {
+    background-color: var(--gray-100);
+    border-color: var(--gray-200);
+    color: var(--gray-500);
+  }
+
+  /* Button text */
+  .button__text {
+    display: inline-block;
+  }
+
+  /* Loading spinner - hidden by default, shown when loading */
+  .button__spinner {
+    display: none;
+    width: 1rem;
+    height: 1rem;
+    border: var(--bw-1) solid currentColor;
+    border-top-color: transparent;
+    border-radius: var(--radius-max);
+    animation: button-spin 0.6s linear infinite;
+  }
+
+  .button.is-loading .button__spinner {
+    display: inline-block;
+  }
+
+  @keyframes button-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Hide text when loading */
+  .button.is-loading .button__text {
+    opacity: 0.7;
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  (function() {
+    // Prevent multiple initializations
+    if (window.buttonComponentInitialized) {
+      return;
+    }
+    window.buttonComponentInitialized = true;
+
+    // Handle button clicks to show loading state (only for buttons with data-auto-loading)
+    document.addEventListener('click', function(event) {
+      const button = event.target.closest('.button[data-auto-loading="true"]');
+      
+      if (!button) return;
+      
+      // Don't trigger loading if already loading or disabled
+      if (button.classList.contains('is-loading') || 
+          button.disabled || 
+          button.getAttribute('aria-disabled') === 'true') {
+        return;
+      }
+
+      // Don't interfere with form submissions - let them proceed normally
+      if (button.tagName === 'BUTTON' && button.type === 'submit' && button.closest('form')) {
+        return;
+      }
+
+      // Add loading class
+      button.classList.add('is-loading');
+      button.setAttribute('aria-busy', 'true');
+
+      // Add spinner if it doesn't exist
+      if (!button.querySelector('.button__spinner')) {
+        const spinner = document.createElement('span');
+        spinner.className = 'button__spinner';
+        spinner.setAttribute('aria-hidden', 'true');
+        const textElement = button.querySelector('.button__text');
+        if (textElement) {
+          button.insertBefore(spinner, textElement);
+        } else {
+          button.appendChild(spinner);
+        }
+      }
+
+      // For link buttons, prevent immediate navigation to show loading state
+      if (button.tagName === 'A' && button.href) {
+        event.preventDefault();
+        
+        // Navigate after a short delay to show loading state
+        setTimeout(function() {
+          if (button.classList.contains('is-loading')) {
+            window.location.href = button.href;
+          }
+        }, 500);
+      }
+    });
+  })();
+{% endjavascript %}

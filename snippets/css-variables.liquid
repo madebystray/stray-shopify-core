@@ -6,13 +6,111 @@
   {{ settings.type_primary_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
 
   :root {
+    /* Typography */
     --font-primary--family: {{ settings.type_primary_font.family }}, {{ settings.type_primary_font.fallback_families }};
     --font-primary--style: {{ settings.type_primary_font.style }};
     --font-primary--weight: {{ settings.type_primary_font.weight }};
+    --fs-12: 0.75rem;
+    --fs-14: 0.875rem;
+    --fs-16: 1rem;
+    --fs-18: 1.125rem;
+    --fs-20: 1.25rem;
+    --fs-24: 1.5rem;
+    --fs-30: 1.875rem;
+    --fs-36: 2.25rem;
+    --fs-48: 3rem;
+    --fs-60: 3.75rem;
+    --fs-72: 4.5rem;
+    --fs-96: 6rem;
+    --fs-128: 8rem;
+    --lh-120: 120%;
+    --lh-130: 130%;
+    --lh-140: 140%;
+    --fw-100: 100;
+    --fw-200: 200;
+    --fw-300: 300;
+    --fw-400: 400;
+    --fw-500: 500;
+    --fw-600: 600;
+    --fw-700: 700;
+    --fw-800: 800;
+    --fw-900: 900;
+
+    /* Layout */
     --page-width: {{ settings.max_page_width }};
     --page-margin: {{ settings.min_page_margin }}px;
+    --container-max: {{ settings.container_max_width | default: 1600 }}px;
+
+    /* Color palette */
+    --gray-50: #fafafa;
+    --gray-100: #f5f5f5;
+    --gray-200: #e5e5e5;
+    --gray-300: #d4d4d4;
+    --gray-400: #a3a3a3;
+    --gray-500: #737373;
+    --gray-600: #525252;
+    --gray-700: #404040;
+    --gray-800: #262626;
+    --gray-900: #111111;
+    --white: #ffffff;
+    --black: #000000;
+
+    /* Semantic colors */
+    --warning: #ffb200;
+    --positive: #00874e;
+    --negative: #e50000;
+    --info: #1a7dff;
+    --focus: #4c97ff;
+
+    /* Base theme colors mapped from settings */
     --color-background: {{ settings.background_color }};
     --color-foreground: {{ settings.foreground_color }};
+    --color-surface: var(--white);
+    --color-border: var(--gray-200);
+    --color-muted: var(--gray-500);
+
+    /* Spacing */
+    --space-4: 4px;
+    --space-8: 8px;
+    --space-12: 12px;
+    --space-16: 16px;
+    --space-24: 24px;
+    --space-32: 32px;
+    --space-40: 40px;
+    --space-48: 48px;
+    --space-64: 64px;
+    --space-96: 96px;
+    --space-128: 128px;
+    --space-160: 160px;
+    --space-196: 196px;
+
+    /* Radius */
+    --radius-0: 0;
+    --radius-4: 4px;
+    --radius-8: 8px;
+    --radius-12: 12px;
+    --radius-16: 16px;
+    --radius-24: 24px;
+    --radius-max: 999px;
+
+    /* Borders */
+    --bw-1: 1px;
+    --bw-2: 2px;
+    --bw-3: 3px;
+    --bw-4: 4px;
     --style-border-radius-inputs: {{ settings.input_corner_radius }}px;
+
+    /* Breakpoints */
+    --bp-l: 1280px;
+    --bp-m: 1024px;
+    --bp-s: 768px;
+    --bp-xs: 480px;
+
+    /* Z-index */
+    --z-header: 50;
+    --z-overlay: 100;
+    --z-modal: 200;
+    --z-drawer: 300;
+    --z-toast: 400;
   }
 {% endstyle %}

@@ -28,7 +28,8 @@
     }
   },
   "collections": {
-    "title": "Collections"
+    "title": "Collections",
+    "shop_all": "Shop collections"
   },
   "gift_card": {
     "add_to_apple_wallet": "Add to Apple Wallet",

@@ -50,6 +50,16 @@
         "unit": "px",
         "label": "t:labels.page_margin",
         "default": 20
+      },
+      {
+        "type": "range",
+        "id": "container_max_width",
+        "min": 1200,
+        "max": 1920,
+        "step": 40,
+        "unit": "px",
+        "label": "t:labels.container_max_width",
+        "default": 1600
       }
     ]
   },

@@ -16,6 +16,11 @@
         Themes shape the online store experience for merchants and their customers. Build fast, flexible themes at scale
         using Liquid, Shopify's theme templating language, along with HTML, CSS, JavaScript, and JSON.
       </p>
+
+      <div class="welcome__buttons">
+        {% render 'button', text: 'collections.shop_all' | t, url: routes.collections_url, variant: 'primary', auto_loading: true %}
+        {% render 'button', text: 'collections.shop_all' | t, url: routes.collections_url, variant: 'secondary', auto_loading: true %}
+      </div>
     </div>
     <div class="icon">
       <img src="{{ 'shoppy-x-ray.svg' | asset_url }}" width="300" height="300">
@@ -74,6 +79,13 @@
     max-width: 80ch;
     line-height: 1.4;
     margin-top: 1.5rem;
+  }
+
+  .welcome__buttons {
+    display: flex;
+    gap: var(--space-16);
+    margin-top: var(--space-24);
+    flex-wrap: wrap;
   }
 
   .icon {

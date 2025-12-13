@@ -36,6 +36,7 @@
   "labels": {
     "alignment": "Alignment",
     "background": "Background",
+    "container_max_width": "Container max width",
     "foreground": "Foreground",
     "grid_gap": "Grid spacing",
     "grid_item_width": "Grid item width",
