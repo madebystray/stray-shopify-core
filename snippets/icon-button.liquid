@@ -1,0 +1,186 @@
+{% doc %}
+  Icon Button Component
+
+  Renders an icon-only button with all states (default, hover, active, focus, disabled).
+  Supports primary and secondary variants. Icon buttons are square (40x40px) and have no loading state.
+
+  @param {string} icon - Icon name from assets folder (required, e.g., 'arrow-left', 'arrow-right')
+  @param {string} [type] - Button type: 'button', 'submit', 'reset' (default: 'button')
+  @param {string} [variant] - Button variant: 'primary', 'secondary' (default: 'primary')
+  @param {string} [url] - Optional URL for link-style button
+  @param {boolean} [disabled] - Disable button (default: false)
+  @param {string} [class] - Additional CSS classes
+  @param {string} aria_label - ARIA label for accessibility (required)
+
+  @example
+  {% render 'icon-button', icon: 'arrow-left', aria_label: 'Previous page' %}
+  {% render 'icon-button', icon: 'arrow-right', variant: 'secondary', url: '/next', aria_label: 'Next page' %}
+  {% render 'icon-button', icon: 'icon-cart', variant: 'primary', aria_label: 'View cart' %}
+{% enddoc %}
+
+{% liquid
+  assign icon = icon | default: ''
+  assign type = type | default: 'button'
+  assign variant = variant | default: 'primary'
+  assign disabled = disabled | default: false
+  assign class = class | default: ''
+  assign aria_label = aria_label | default: ''
+
+  unless icon != blank
+    echo '<!-- Error: icon parameter required for icon-button snippet -->'
+    break
+  endunless
+
+  unless aria_label != blank
+    echo '<!-- Error: aria_label is required for icon-button -->'
+    break
+  endunless
+
+  assign button_class = 'icon-button icon-button--' | append: variant
+  if class != blank
+    assign button_class = button_class | append: ' ' | append: class
+  endif
+
+  # Validate and escape URL if provided
+  assign safe_url = ''
+  if url != blank
+    assign safe_url = url | escape
+  endif
+
+  # Build icon asset path
+  assign icon_path = icon | append: '.svg'
+  assign icon_asset = icon_path | asset_url
+%}
+
+{% if safe_url != blank %}
+  <a href="{{ safe_url }}" class="{{ button_class }}" {% if disabled %}aria-disabled="true" tabindex="-1"{% endif %} aria-label="{{ aria_label }}">
+    <span class="icon-button__icon" aria-hidden="true">
+      {{ icon_path | inline_asset_content }}
+    </span>
+  </a>
+{% else %}
+  <button type="{{ type }}" class="{{ button_class }}" {% if disabled %}disabled{% endif %} aria-label="{{ aria_label }}">
+    <span class="icon-button__icon" aria-hidden="true">
+      {{ icon_path | inline_asset_content }}
+    </span>
+  </button>
+{% endif %}
+
+{% stylesheet %}
+  .icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0;
+    border-radius: var(--radius-max);
+    border: var(--bw-1) solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    box-sizing: border-box;
+    position: relative;
+  }
+
+  .icon-button[aria-disabled="true"] {
+    pointer-events: none;
+  }
+
+  .icon-button__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: inherit;
+  }
+
+  .icon-button__icon svg {
+    width: 100%;
+    height: 100%;
+    max-width: 24px;
+    max-height: 24px;
+    stroke-width: var(--icon-stroke-width, 1.5);
+  }
+
+  /* Primary icon button */
+  .icon-button--primary {
+    background-color: var(--gray-900);
+    color: var(--white);
+    border-color: var(--gray-900);
+    --icon-stroke-width: 2;
+  }
+
+  .icon-button--primary:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--gray-800);
+    color: var(--white);
+  }
+
+  .icon-button--primary:active:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--black);
+    color: var(--white);
+  }
+
+  .icon-button--primary:focus-visible {
+    outline: var(--bw-2) solid var(--focus);
+    outline-offset: var(--bw-2);
+  }
+
+  /* Disabled state */
+  .icon-button--primary:disabled,
+  .icon-button--primary[aria-disabled="true"] {
+    background-color: var(--gray-200);
+    color: var(--gray-600);
+    border-color: var(--gray-200);
+    cursor: not-allowed;
+    opacity: 1;
+  }
+
+  .icon-button--primary[aria-disabled="true"]:hover {
+    background-color: var(--gray-200);
+    color: var(--gray-600);
+  }
+
+  /* Secondary icon button */
+  .icon-button--secondary {
+    background-color: var(--white);
+    color: var(--gray-900);
+    border-color: var(--gray-200);
+  }
+
+  .icon-button--secondary:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--gray-100);
+    border-color: var(--gray-300);
+    color: var(--gray-900);
+  }
+
+  .icon-button--secondary:active:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--gray-200);
+    border-color: var(--gray-500);
+    color: var(--gray-900);
+  }
+
+  .icon-button--secondary:focus-visible {
+    outline: var(--bw-2) solid var(--focus);
+    outline-offset: var(--bw-2);
+  }
+
+  /* Disabled state */
+  .icon-button--secondary:disabled,
+  .icon-button--secondary[aria-disabled="true"] {
+    background-color: var(--gray-100);
+    border-color: var(--gray-200);
+    color: var(--gray-500);
+    cursor: not-allowed;
+    opacity: 1;
+  }
+
+  .icon-button--secondary[aria-disabled="true"]:hover {
+    background-color: var(--gray-100);
+    border-color: var(--gray-200);
+    color: var(--gray-500);
+  }
+{% endstylesheet %}

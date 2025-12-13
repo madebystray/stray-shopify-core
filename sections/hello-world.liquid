@@ -21,6 +21,32 @@
         {% render 'button', text: 'collections.shop_all' | t, url: routes.collections_url, variant: 'primary', auto_loading: true %}
         {% render 'button', text: 'collections.shop_all' | t, url: routes.collections_url, variant: 'secondary', auto_loading: true %}
       </div>
+
+      <div class="welcome__icon-buttons">
+        <h3 style="margin-top: var(--space-32); margin-bottom: var(--space-16);">Icon Button Examples</h3>
+        <div style="display: flex; gap: var(--space-16); align-items: center; flex-wrap: wrap;">
+          <div style="display: flex; flex-direction: column; gap: var(--space-8); align-items: center;">
+            <span style="font-size: var(--fs-14); color: var(--gray-600);">Primary</span>
+            {% render 'icon-button', icon: 'arrow-left', variant: 'primary', aria_label: 'Previous' %}
+          </div>
+          <div style="display: flex; flex-direction: column; gap: var(--space-8); align-items: center;">
+            <span style="font-size: var(--fs-14); color: var(--gray-600);">Secondary</span>
+            {% render 'icon-button', icon: 'arrow-right', variant: 'secondary', aria_label: 'Next' %}
+          </div>
+          <div style="display: flex; flex-direction: column; gap: var(--space-8); align-items: center;">
+            <span style="font-size: var(--fs-14); color: var(--gray-600);">Primary Link</span>
+            {% render 'icon-button', icon: 'icon-cart', variant: 'primary', url: routes.cart_url, aria_label: 'View cart' %}
+          </div>
+          <div style="display: flex; flex-direction: column; gap: var(--space-8); align-items: center;">
+            <span style="font-size: var(--fs-14); color: var(--gray-600);">Secondary Link</span>
+            {% render 'icon-button', icon: 'icon-account', variant: 'secondary', url: routes.account_url, aria_label: 'Account' %}
+          </div>
+          <div style="display: flex; flex-direction: column; gap: var(--space-8); align-items: center;">
+            <span style="font-size: var(--fs-14); color: var(--gray-600);">Disabled</span>
+            {% render 'icon-button', icon: 'arrow-left', variant: 'primary', disabled: true, aria_label: 'Disabled button' %}
+          </div>
+        </div>
+      </div>
     </div>
     <div class="icon">
       <img src="{{ 'shoppy-x-ray.svg' | asset_url }}" width="300" height="300">
