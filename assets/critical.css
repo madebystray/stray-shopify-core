@@ -195,3 +195,13 @@ button:focus-visible {
 .shopify-section > .full-width {
   grid-column: 1 / -1;
 }
+
+/* Responsive page margins */
+/* Mobile (XS): 16px margins for better space utilization on small screens */
+@media (max-width: 480px) {
+  .shopify-section {
+    --page-margin: 16px;
+  }
+}
+
+/* For screens larger than 480px, the default margin from settings (24px) will be used automatically */
